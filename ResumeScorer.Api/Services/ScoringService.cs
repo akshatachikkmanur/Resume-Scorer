@@ -15,7 +15,7 @@ public class ScoringService(IChatClient chat, IEmbeddingGenerator<string, Embedd
     {
         var resumeNorm = Norm(resumeText);
 
-        // 1. Extract requirements AND keywords from the JD (one AI call)
+        // 1. Extract requirements AND keywords from the JD 
         var reqPrompt = $$"""
             Analyse this job description. Return ONLY JSON, no markdown, in this shape:
             {"requirements":[{"text":"...","importance":"Required"}],"keywords":["C#",".NET Core"]}
@@ -55,7 +55,7 @@ public class ScoringService(IChatClient chat, IEmbeddingGenerator<string, Embedd
             sb.AppendLine();
         }
 
-        // 4. Ask the LLM to judge each match (strict)
+        // 4. Ask the LLM to judge each match 
         var analysisPrompt = $$"""
             You are a strict recruiter. For each numbered requirement, judge how well the
             resume excerpts satisfy it. Use ONLY the excerpts as evidence.
@@ -117,7 +117,7 @@ public class ScoringService(IChatClient chat, IEmbeddingGenerator<string, Embedd
             ? result.SemanticScore
             : (int)Math.Round(100.0 * result.MatchedKeywords.Count / keywords.Count);
 
-        // 7. Final blended score: 70% semantic, 30% keywords
+       
         result.OverallScore = (int)Math.Round(0.7 * result.SemanticScore + 0.3 * result.KeywordScore);
         return result;
     }

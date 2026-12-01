@@ -8,7 +8,7 @@ namespace ResumeScorer.Tests;
 
 public class ScoringServiceTests
 {
-    // A resume line the "LLM evidence" can quote exactly.
+
     private const string Resume =
         "Software Engineer with 5 years building enterprise APIs in C# and SQL Server.";
     private const string RealEvidence = "5 years building enterprise APIs in C# and SQL Server";
@@ -73,9 +73,9 @@ public class ScoringServiceTests
     {
         var result = await RunAsync(Resume, ReqsWithKeywords, AllStrong);
 
-        Assert.Equal(100, result.SemanticScore);            // both requirements Strong
-        Assert.Equal(67, result.KeywordScore);              // C# and SQL found, Docker missing = 2 of 3
-        Assert.Equal(90, result.OverallScore);              // 70% of 100 + 30% of 67
+        Assert.Equal(100, result.SemanticScore);           
+        Assert.Equal(67, result.KeywordScore);             
+        Assert.Equal(90, result.OverallScore);              
         Assert.Contains("C#", result.MatchedKeywords);
         Assert.Contains("SQL", result.MatchedKeywords);
         Assert.Contains("Docker", result.MissingKeywords);
@@ -182,7 +182,7 @@ public class ScoringServiceTests
         var result = await RunAsync("Built web apps in JavaScript and React.", reqs, analysis);
 
         Assert.Contains("JavaScript", result.MatchedKeywords);
-        Assert.Contains("Java", result.MissingKeywords);    // "Java" must not match inside "JavaScript"
+        Assert.Contains("Java", result.MissingKeywords);    
     }
 
     [Fact]
