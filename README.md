@@ -2,7 +2,16 @@
 
 An AI-powered tool that scores how well a resume fits a job description, explains why, and suggests what to fix. Upload a resume (PDF, DOCX or TXT), paste a job description, and get a match score with evidence for every requirement.
 
-![Resume Scorer screenshot](docs/screenshot.png)
+![Strong match example](docs/screenshot-strong-match.png)
+
+<details>
+<summary>More screenshots</summary>
+
+![Requirement breakdown with evidence](docs/screenshot-requirements.png)
+
+![Weak match example](docs/screenshot-weak-match.png)
+
+</details>
 
 ## Features
 
